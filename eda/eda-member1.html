@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Member 1 First Name &amp; Last Name Initial – Project Title</title>
+<title>Member 1 Alara Yener – Project Title</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -138,7 +138,7 @@ cookieconsent.run({
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Member 1 Alara Yener</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -190,17 +190,17 @@ cookieconsent.run({
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Member 1 Alara Yener</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2 Andy Zhu</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ciara Xu - Exploratory Data Analysis</span></a>
   </div>
 </li>
       </ul>
@@ -252,9 +252,9 @@ cookieconsent.run({
 <!-- main -->
 <main class="content column-page-right" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Member 1 Alara Yener</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Member 1 Alara Yener</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -272,6 +272,12 @@ cookieconsent.run({
 
 
 <p>Your exploratory data analysis of the team datasets go here.</p>
+<p>democracy_data &lt;- readr::read_csv(‘https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2024/2024-11-05/democracy_data.csv’)</p>
+<p>library(tidyverse) library(sf) library(rnaturalearth) library(scales)</p>
+<p>country_democracy &lt;- democracy_data %&gt;% group_by(country_name) %&gt;% summarise( democracy_percentage = mean(is_democracy, na.rm = TRUE) * 100, .groups = “drop” )</p>
+<p>world &lt;- ne_countries(scale = “medium”, returnclass = “sf”)</p>
+<p>world_democracy &lt;- world %&gt;% left_join( country_democracy, by = c(“name” = “country_name”) )</p>
+<p>ggplot(world_democracy) + geom_sf(aes(fill = democracy_percentage), color = “white”, linewidth = 0.1) + scale_fill_gradientn( colors = c(“#B2182B”, “#F4A582”, “#FDDBC7”, “#D1E5F0”, “#2166AC”), values = rescale(c(0, 25, 50, 75, 100)), limits = c(0, 100), na.value = “grey90”, name = “Democracy (%)” ) + labs( title = “Democracy Around the World”, subtitle = “Percentage of observed years classified as democratic (1950–2020)”, caption = “Source: TidyTuesday Democracy Data | Grey = No matched data”, x = NULL, y = NULL ) + theme_void() + theme( plot.title = element_text(size = 18, face = “bold”), plot.subtitle = element_text(size = 11), plot.caption = element_text(color = “grey50”), legend.position = “bottom”, legend.key.width = unit(2, “cm”) )</p>
 
 
 <!-- -->
@@ -902,16 +908,67 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Member 2 First Name &amp; Last Name Initial">
-        <span class="nav-page-text"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Member 2 Andy Zhu">
+        <span class="nav-page-text"><span class="chapter-title">Member 2 Andy Zhu</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="an">title:</span><span class="co"> "Member 1 First Name &amp; Last Name Initial"</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="an">title:</span><span class="co"> "Member 1 Alara Yener"</span></span>
 <span id="cb1-3"><a href="#cb1-3"></a><span class="co">---</span></span>
 <span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a>Your exploratory data analysis of the team datasets go here.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-5"><a href="#cb1-5"></a>Your exploratory data analysis of the team datasets go here.</span>
+<span id="cb1-6"><a href="#cb1-6"></a></span>
+<span id="cb1-7"><a href="#cb1-7"></a>democracy_data &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2024/2024-11-05/democracy_data.csv')</span>
+<span id="cb1-8"><a href="#cb1-8"></a></span>
+<span id="cb1-9"><a href="#cb1-9"></a>library(tidyverse)</span>
+<span id="cb1-10"><a href="#cb1-10"></a>library(sf)</span>
+<span id="cb1-11"><a href="#cb1-11"></a>library(rnaturalearth)</span>
+<span id="cb1-12"><a href="#cb1-12"></a>library(scales)</span>
+<span id="cb1-13"><a href="#cb1-13"></a></span>
+<span id="cb1-14"><a href="#cb1-14"></a></span>
+<span id="cb1-15"><a href="#cb1-15"></a>country_democracy &lt;- democracy_data %&gt;%</span>
+<span id="cb1-16"><a href="#cb1-16"></a>  group_by(country_name) %&gt;%</span>
+<span id="cb1-17"><a href="#cb1-17"></a>  summarise(</span>
+<span id="cb1-18"><a href="#cb1-18"></a>    democracy_percentage = mean(is_democracy, na.rm = TRUE) * 100,</span>
+<span id="cb1-19"><a href="#cb1-19"></a>    .groups = "drop"</span>
+<span id="cb1-20"><a href="#cb1-20"></a>  )</span>
+<span id="cb1-21"><a href="#cb1-21"></a></span>
+<span id="cb1-22"><a href="#cb1-22"></a>world &lt;- ne_countries(scale = "medium", returnclass = "sf")</span>
+<span id="cb1-23"><a href="#cb1-23"></a></span>
+<span id="cb1-24"><a href="#cb1-24"></a>world_democracy &lt;- world %&gt;%</span>
+<span id="cb1-25"><a href="#cb1-25"></a>  left_join(</span>
+<span id="cb1-26"><a href="#cb1-26"></a>    country_democracy,</span>
+<span id="cb1-27"><a href="#cb1-27"></a>    by = c("name" = "country_name")</span>
+<span id="cb1-28"><a href="#cb1-28"></a>  )</span>
+<span id="cb1-29"><a href="#cb1-29"></a></span>
+<span id="cb1-30"><a href="#cb1-30"></a></span>
+<span id="cb1-31"><a href="#cb1-31"></a>ggplot(world_democracy) +</span>
+<span id="cb1-32"><a href="#cb1-32"></a>  geom_sf(aes(fill = democracy_percentage),</span>
+<span id="cb1-33"><a href="#cb1-33"></a>          color = "white", linewidth = 0.1) +</span>
+<span id="cb1-34"><a href="#cb1-34"></a>  scale_fill_gradientn(</span>
+<span id="cb1-35"><a href="#cb1-35"></a>    colors = c("#B2182B", "#F4A582", "#FDDBC7",</span>
+<span id="cb1-36"><a href="#cb1-36"></a>               "#D1E5F0", "#2166AC"),</span>
+<span id="cb1-37"><a href="#cb1-37"></a>    values = rescale(c(0, 25, 50, 75, 100)),</span>
+<span id="cb1-38"><a href="#cb1-38"></a>    limits = c(0, 100),</span>
+<span id="cb1-39"><a href="#cb1-39"></a>    na.value = "grey90",</span>
+<span id="cb1-40"><a href="#cb1-40"></a>    name = "Democracy (%)"</span>
+<span id="cb1-41"><a href="#cb1-41"></a>  ) +</span>
+<span id="cb1-42"><a href="#cb1-42"></a>  labs(</span>
+<span id="cb1-43"><a href="#cb1-43"></a>    title = "Democracy Around the World",</span>
+<span id="cb1-44"><a href="#cb1-44"></a>    subtitle = "Percentage of observed years classified as democratic (1950–2020)",</span>
+<span id="cb1-45"><a href="#cb1-45"></a>    caption = "Source: TidyTuesday Democracy Data | Grey = No matched data",</span>
+<span id="cb1-46"><a href="#cb1-46"></a>    x = NULL,</span>
+<span id="cb1-47"><a href="#cb1-47"></a>    y = NULL</span>
+<span id="cb1-48"><a href="#cb1-48"></a>  ) +</span>
+<span id="cb1-49"><a href="#cb1-49"></a>  theme_void() +</span>
+<span id="cb1-50"><a href="#cb1-50"></a>  theme(</span>
+<span id="cb1-51"><a href="#cb1-51"></a>    plot.title = element_text(size = 18, face = "bold"),</span>
+<span id="cb1-52"><a href="#cb1-52"></a>    plot.subtitle = element_text(size = 11),</span>
+<span id="cb1-53"><a href="#cb1-53"></a>    plot.caption = element_text(color = "grey50"),</span>
+<span id="cb1-54"><a href="#cb1-54"></a>    legend.position = "bottom",</span>
+<span id="cb1-55"><a href="#cb1-55"></a>    legend.key.width = unit(2, "cm")</span>
+<span id="cb1-56"><a href="#cb1-56"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
