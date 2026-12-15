@@ -4,8 +4,6 @@ editor:
     wrap: 72
 ---
 
-# Project Title
-
 # Democracy Throughout the Years: 1950–2000
 
 **COMP/STAT 212 – Final Project \| Fall 2026 \| Group 6**

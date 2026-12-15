@@ -19,6 +19,8 @@ Then they use a variety of density plots to visualize the use of a variety of di
 
 Finally, they move from how often a topic appears to the context in which it appears. The bar charts compare the words that each network uses together with the same main word. For example, when discussing guns, Fox focuses mostly on “gun control,” while CNN and MSNBC use a wider variety of related words. The reader can also search for different words and switch between weighted ranking and raw counts. This is effective because it shows that the networks can discuss the same topic but frame it in very different ways. It also completes the story by moving from what the networks cover, to how long they cover it, and finally to how they describe it.
 
+
+
 ## References
 
 - Smart, Charlie. 2018. "The Differences in How CNN, MSNBC, and FOX Cover the News." *The Pudding*. https://pudding.cool/2018/01/chyrons/.

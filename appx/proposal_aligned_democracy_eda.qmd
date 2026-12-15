@@ -1,0 +1,422 @@
+---
+title: "Exploratory Data Analysis: Democracy, Political Regimes, and Population (1950 vs. 2000)"
+author: "Your Name"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+    number-sections: true
+execute:
+  warning: false
+  message: false
+---
+
+# Introduction
+
+This is an **individual exploratory data analysis (EDA)** based on our team's proposal, *Democracy Throughout the Years*. The proposal focuses on countries' political regime types and population sizes in **1950 and 2000**. This report uses the TidyTuesday democracy dataset and, for the population questions, a second dataset from Our World in Data (based on United Nations population estimates).
+
+The research questions are:
+
+1. **Political regime change:** How did political regime types across countries change between 1950 and 2000?
+2. **Population and political regime:** What is the relationship between population size and a country's regime category?
+3. **Population growth:** How did populations change between 1950 and 2000 for countries with different types of political regimes?
+
+This is a **descriptive** analysis. It identifies patterns and associations; it cannot establish whether a political regime caused population growth.
+
+# 1. Load packages and datasets
+
+Run `install.packages("tidyverse")` once in the RStudio **Console** if the package is not installed. Rendering this file requires an internet connection to download the two CSV files.
+
+```{r}
+#| label: load-data
+library(tidyverse)
+
+democracy_data <- readr::read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2024/2024-11-05/democracy_data.csv",
+  show_col_types = FALSE
+)
+
+# This additional source is necessary because democracy_data has NO population column.
+population_raw <- readr::read_csv(
+  "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false",
+  show_col_types = FALSE
+)
+```
+
+The population dataset may use different labels for the population column as the public file is updated. The following code automatically locates the column rather than relying on one exact header.
+
+```{r}
+#| label: clean-population
+population_candidates <- grep(
+  "^Population", names(population_raw),
+  value = TRUE, ignore.case = TRUE
+)
+
+if (length(population_candidates) == 0) {
+  stop("No population column found. Check names(population_raw) for changes.")
+}
+
+estimate_candidates <- population_candidates[
+  grepl("estimat|historical", population_candidates, ignore.case = TRUE)
+]
+population_column <- if (length(estimate_candidates) > 0) {
+  estimate_candidates[[1]]
+} else {
+  population_candidates[[1]]
+}
+
+population_data <- population_raw |>
+  transmute(
+    country_code = Code,
+    year = as.integer(Year),
+    population = as.numeric(.data[[population_column]])
+  ) |>
+  filter(
+    year %in% c(1950L, 2000L),
+    !is.na(country_code),
+    nchar(country_code) == 3L,
+    !is.na(population),
+    population > 0
+  )
+
+# Check join keys before merging, so a duplicate cannot silently multiply rows.
+stopifnot(
+  nrow(population_data) ==
+    nrow(distinct(population_data, country_code, year))
+)
+```
+
+# 2. Explore the democracy data
+
+## Dataset structure
+
+```{r}
+#| label: explore-data
+glimpse(democracy_data)
+head(democracy_data)
+
+tibble(
+  observations = nrow(democracy_data),
+  variables = ncol(democracy_data),
+  countries = n_distinct(democracy_data$country_code, na.rm = TRUE),
+  earliest_year = min(democracy_data$year, na.rm = TRUE),
+  latest_year = max(democracy_data$year, na.rm = TRUE)
+)
+```
+
+The variables most relevant to our proposal are:
+
+- `country_name` and `country_code`: the country and its three-letter code.
+- `year`: observation year.
+- `regime_category`: political regime type (a categorical variable).
+- `is_democracy`: a TRUE/FALSE democracy classification (not a democracy score).
+- `population`: **not** a democracy-data variable; it is added from the UN/OWID data.
+
+## Focus on 1950 and 2000, and check missingness
+
+```{r}
+#| label: prepare-democracy
+selected_years <- c(1950L, 2000L)
+
+democracy_2years <- democracy_data |>
+  filter(year %in% selected_years) |>
+  select(country_name, country_code, year, regime_category, is_democracy)
+
+# How many records and missing values are there in each target year?
+democracy_2years |>
+  group_by(year) |>
+  summarise(
+    records = n(),
+    unique_countries = n_distinct(country_code, na.rm = TRUE),
+    missing_country_codes = sum(is.na(country_code)),
+    missing_regime_categories = sum(is.na(regime_category)),
+    missing_democracy_labels = sum(is.na(is_democracy)),
+    .groups = "drop"
+  )
+
+# A unique country-year is needed for fair comparisons.
+duplicate_keys <- democracy_2years |>
+  count(country_code, year) |>
+  filter(n > 1)
+
+if (nrow(duplicate_keys) > 0) {
+  stop("Duplicate country-year observations were found in the democracy data.")
+}
+
+regime_data <- democracy_2years |>
+  filter(!is.na(country_code), !is.na(regime_category))
+```
+
+**Interpretation (write in your own words):** What are the numbers of observed countries in 1950 and 2000? Is any important information missing? The sample of observed countries can change between years.
+
+# 3. Research Question 1: Political regime changes, 1950 vs. 2000
+
+## Distribution of regime types
+
+```{r}
+#| label: regime-composition
+regime_counts <- regime_data |>
+  count(year, regime_category, name = "n_countries") |>
+  group_by(year) |>
+  mutate(share = n_countries / sum(n_countries)) |>
+  ungroup()
+
+regime_counts |>
+  arrange(year, desc(n_countries)) |>
+  knitr::kable(digits = 3)
+
+ggplot(regime_counts, aes(x = factor(year), y = share, fill = regime_category)) +
+  geom_col(width = 0.65) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "Distribution of political regime types in 1950 and 2000",
+    subtitle = "Share of countries with an observed regime category in each year",
+    x = "Year", y = "Share of observed countries", fill = "Regime type"
+  ) +
+  theme_minimal()
+```
+
+**Interpretation (complete after rendering):** Which regime types are most common in 1950 and in 2000? Which categories gain or lose share? Be careful: this figure compares each year's observed countries, not necessarily the *same* countries.
+
+## Changes in the same countries
+
+To track actual country-level changes, use only countries with a regime-category observation in **both years**.
+
+```{r}
+#| label: regime-transitions
+regime_transitions <- regime_data |>
+  select(country_code, country_name, year, regime_category) |>
+  pivot_wider(
+    names_from = year,
+    values_from = regime_category,
+    names_prefix = "regime_"
+  ) |>
+  filter(!is.na(regime_1950), !is.na(regime_2000)) |>
+  mutate(changed_category = regime_1950 != regime_2000)
+
+regime_transitions |>
+  summarise(
+    countries_with_both_years = n(),
+    countries_that_changed_category = sum(changed_category),
+    percent_that_changed = 100 * mean(changed_category)
+  ) |>
+  knitr::kable(digits = 1)
+
+# Example of countries with changes (not an exhaustive list).
+regime_transitions |>
+  filter(changed_category) |>
+  select(country_name, regime_1950, regime_2000) |>
+  arrange(country_name) |>
+  head(12) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: regime-transition-chart
+transition_counts <- regime_transitions |>
+  count(regime_1950, regime_2000, name = "n_countries")
+
+ggplot(transition_counts, aes(x = regime_1950, y = regime_2000, fill = n_countries)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = n_countries), size = 3) +
+  scale_fill_gradient(low = "#e3f2fd", high = "#1565c0") +
+  labs(
+    title = "Regime-category transitions in countries observed in both years",
+    x = "Regime type in 1950", y = "Regime type in 2000",
+    fill = "Countries"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+```
+
+**Interpretation (complete after rendering):** Identify one or two prominent transitions. A difference in categories between two years does **not** identify when or why a change happened.
+
+# 4. Join population to the democracy dataset
+
+Match observations by the three-letter **country code AND year**, not by country name alone. Keep all eligible democracy observations to identify missing population matches.
+
+```{r}
+#| label: join-data
+combined_data <- regime_data |>
+  left_join(population_data, by = c("country_code", "year"))
+
+combined_data |>
+  group_by(year) |>
+  summarise(
+    countries_with_regime_data = n(),
+    countries_with_population_match = sum(!is.na(population)),
+    countries_without_population_match = sum(is.na(population)),
+    .groups = "drop"
+  ) |>
+  knitr::kable()
+
+# View unmatched countries. Excluded countries should not be silently ignored.
+combined_data |>
+  filter(is.na(population)) |>
+  select(country_name, country_code, year) |>
+  arrange(year, country_name) |>
+  head(15) |>
+  knitr::kable()
+
+analysis_data <- combined_data |>
+  filter(!is.na(population), population > 0)
+```
+
+**Data quality note:** Some historical states, countries, territories, or coding conventions may not match across the two sources. All population graphs below use only matched records; this can bias the set of countries being compared.
+
+# 5. Research Question 2: Population size and regime type
+
+## Summary statistics
+
+Because country populations vary over several orders of magnitude, the **median** is more informative than the mean for a typical country.
+
+```{r}
+#| label: population-summary
+population_summary <- analysis_data |>
+  group_by(year, regime_category) |>
+  summarise(
+    n_countries = n(),
+    median_population_millions = median(population) / 1e6,
+    mean_population_millions = mean(population) / 1e6,
+    .groups = "drop"
+  ) |>
+  arrange(year, desc(median_population_millions))
+
+population_summary |>
+  knitr::kable(digits = 2)
+```
+
+## Population distribution by regime type
+
+The y-axis uses a logarithmic scale so countries with very different population sizes can appear on the same chart. This changes visual spacing but does not change the underlying population data.
+
+```{r}
+#| label: population-boxplot
+ggplot(analysis_data, aes(x = regime_category, y = population)) +
+  geom_boxplot(fill = "#80cbc4", outlier.alpha = 0.45) +
+  scale_y_log10(labels = scales::label_number(scale = 1e-6, suffix = "M")) +
+  coord_flip() +
+  facet_wrap(~ year) +
+  labs(
+    title = "Population size by political regime type",
+    subtitle = "Only country-year observations with matched population estimates",
+    x = "Political regime type", y = "Population (millions; log scale)"
+  ) +
+  theme_minimal()
+```
+
+**Interpretation (complete after rendering):** Are some regime categories associated with larger typical country populations? Are the distributions wide or narrow? Does the pattern look similar in 1950 and 2000? This is an **association**, not evidence that regime type causes population size.
+
+# 6. Research Question 3: Population growth from 1950 to 2000
+
+For a meaningful 50-year comparison, keep only countries with **both** population observations and a regime-category observation at both endpoints. Group by their **1950 regime type**, so the classification is defined before the growth interval. The regime may change after 1950.
+
+```{r}
+#| label: prepare-growth
+country_growth <- analysis_data |>
+  select(country_code, country_name, year, regime_category, population) |>
+  pivot_wider(
+    names_from = year,
+    values_from = c(regime_category, population),
+    names_sep = "_"
+  ) |>
+  filter(
+    !is.na(population_1950), !is.na(population_2000),
+    !is.na(regime_category_1950), !is.na(regime_category_2000)
+  ) |>
+  mutate(
+    population_growth_percent = 100 * (population_2000 / population_1950 - 1),
+    regime_changed = if_else(
+      regime_category_1950 == regime_category_2000,
+      "Same category", "Changed category"
+    )
+  )
+
+country_growth |>
+  summarise(
+    matched_countries = n(),
+    median_growth_percent = median(population_growth_percent),
+    countries_with_changed_regime = sum(regime_changed == "Changed category")
+  ) |>
+  knitr::kable(digits = 1)
+```
+
+## Population growth by the country's 1950 regime
+
+```{r}
+#| label: growth-summary
+growth_summary <- country_growth |>
+  group_by(regime_category_1950) |>
+  summarise(
+    n_countries = n(),
+    median_growth_percent = median(population_growth_percent),
+    mean_growth_percent = mean(population_growth_percent),
+    .groups = "drop"
+  ) |>
+  arrange(desc(median_growth_percent))
+
+growth_summary |>
+  knitr::kable(digits = 1)
+
+ggplot(country_growth, aes(x = regime_category_1950, y = population_growth_percent)) +
+  geom_boxplot(fill = "#ffcc80", outlier.alpha = 0.5) +
+  coord_flip() +
+  labs(
+    title = "Population growth (1950–2000) by initial political regime",
+    subtitle = "Countries grouped by regime in 1950, even if their regime later changed",
+    x = "Political regime type in 1950",
+    y = "Population change from 1950 to 2000 (%)"
+  ) +
+  theme_minimal()
+```
+
+## Compare countries with and without regime-category changes
+
+```{r}
+#| label: growth-and-regime-change
+country_growth |>
+  group_by(regime_changed) |>
+  summarise(
+    n_countries = n(),
+    median_growth_percent = median(population_growth_percent),
+    .groups = "drop"
+  ) |>
+  knitr::kable(digits = 1)
+
+ggplot(country_growth, aes(x = regime_changed, y = population_growth_percent)) +
+  geom_boxplot(fill = "#b39ddb", outlier.alpha = 0.5) +
+  labs(
+    title = "Population growth and regime-category change",
+    subtitle = "Descriptive comparison among countries observed in both 1950 and 2000",
+    x = "Did the regime category change?",
+    y = "Population change, 1950–2000 (%)"
+  ) +
+  theme_minimal()
+```
+
+**Interpretation (complete after rendering):** Which initial regime types show the highest *median* population growth? Do the results change when comparing countries with and without a regime-category change? Do not infer cause and effect; fertility, mortality, migration, geography, and differences in country coverage may affect the observed pattern.
+
+# 7. Main findings and limitations
+
+Write **your own interpretation** using the numbers and figures generated above. Replace the bracketed prompts after rendering:
+
+1. **Regime changes:** [Describe a specific difference between the 1950 and 2000 regime distributions and give an example from the transition table.]
+2. **Population and regime:** [State which category has the highest/lowest median population in one or both years, and explain what the boxplots suggest.]
+3. **Population growth:** [Compare median population growth across 1950 regime categories, or between countries with different transition statuses.]
+
+**Limitations**
+
+- The democracy dataset contains regime classifications, **not** population; population estimates come from a separate UN/OWID source.
+- Historical country boundaries and three-letter codes do not always match perfectly across datasets. Countries missing either endpoint are excluded from matched-country comparisons.
+- Comparing regime-type distributions across years may compare different sets of observed countries; the transition analysis explicitly uses a matched set.
+- Country sizes differ sharply; medians and log-scale plots reduce visual distortion but do not remove underlying differences.
+- The regime recorded in 1950 may not have remained in place over the following 50 years.
+- This exploratory comparison is observational and **cannot establish causality**.
+
+# References
+
+- TidyTuesday. (2024, November 5). *Democracy and Dictatorship* (data and codebook): <https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-11-05>
+- United Nations, *World Population Prospects 2024*, processed and distributed by Our World in Data: <https://ourworldindata.org/grapher/population-unwpp>
+
+<!-- Remember: replace "Your Name" in the YAML header and write your own substantive interpretations before submitting your individual Milestone 4 report. -->
