@@ -1,5 +1,101 @@
 ---
-title: "Member 2 First Name & Last Name Initial"
+title: "Andy Zhu"
 ---
 
 Your exploratory data analysis of the team datasets go here.
+```{r}
+library(tidyverse)
+democracy_data <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2024/2024-11-05/democracy_data.csv')
+head(democracy_data)
+glimpse(democracy_data)
+summary(democracy_data)
+dim(democracy_data)
+```
+
+```{r}
+democracy_data |>
+  summarise(missing_country = sum(is.na(country_name)), missing_year = sum(is.na(year)), missing_regime = sum(is.na(regime_category)),
+    missing_democracy = sum(is.na(is_democracy)))
+```
+
+
+```{r}
+democracy_compare <- democracy_data |>
+  filter(year %in% c(1950, 2000))
+
+top_regimes <- democracy_compare |>
+  filter(!is.na(regime_category)) |>
+  count(regime_category, sort = TRUE) |>
+  slice_head(n = 6) |>
+  pull(regime_category)
+
+regime_plot_data <- democracy_compare |>
+  filter(!is.na(regime_category)) |>
+  mutate(regime_group = if_else(regime_category %in% top_regimes, regime_category, "Other")) |>
+  count(year, regime_group)
+```
+
+```{r}
+regime_changes <- democracy_compare |>
+  select(country_code, year, regime_category) |>
+  pivot_wider(names_from = year, values_from = regime_category, names_prefix = "regime_") |>
+  filter(!is.na(regime_1950), !is.na(regime_2000)) |>
+  mutate(changed = regime_1950 != regime_2000)
+regime_changes |>
+  count(changed)
+regime_changes |>
+  filter(changed == TRUE) |>
+  count(regime_1950, regime_2000, sort = TRUE)
+```
+155 countries or territories had different regime classifications in 1950 and 2000, while 53 remained in the same category. This suggests that political systems changed considerably during this 50-year period. But a change in regime category does not mean a transition to democracy. We also do not know whether a country has multiple political changes or not.
+
+
+
+```{r}
+#| fig-width: 10
+#| fig-height: 6.5
+
+library(tidyverse)
+
+trend_data <- democracy_data |>
+  filter(between(year, 1950, 2000), !is.na(is_democracy), !is.na(has_full_suffrage)) |>
+  group_by(year) |>
+  summarise(Democracy = 100 * mean(is_democracy), `Full suffrage` = 100 * mean(has_full_suffrage), .groups = "drop") |>
+  mutate(Gap = `Full suffrage` - Democracy)
+
+gap_extremes <- trend_data |>
+  filter(near(Gap, min(Gap)) | near(Gap, max(Gap))) |>
+  mutate(midpoint = (Democracy + `Full suffrage`) / 2,
+         label = if_else(near(Gap, min(Gap)), sprintf("Smallest gap (%d)\n%.1f pp", year, Gap), sprintf("Largest gap (%d)\n%.1f pp", year, Gap)))
+trend_long <- trend_data |>
+  pivot_longer(cols = c(Democracy, `Full suffrage`), names_to = "series", values_to = "value")
+ggplot(trend_long, aes(x = year, y = value, color = series)) +
+  geom_segment(data = gap_extremes,
+    aes(x = year, xend = year, y = Democracy, yend = `Full suffrage`),
+    inherit.aes = FALSE,color = "#624398", linewidth = 0.9, linetype = "dashed") +
+  geom_line(linewidth = 1.1) +
+  geom_point(data = trend_long |> 
+               filter(year %in% gap_extremes$year), size = 2.8) +
+  geom_text(data = gap_extremes |> slice_min(Gap), aes(x = year, y = Democracy - 4, label = label), 
+            inherit.aes = FALSE, color = "#624398", hjust = 0, vjust = 1, fontface = "bold", size = 3.8)+
+
+  # Label the largest gap beside the vertical line
+  geom_text(data = gap_extremes |> slice_max(Gap), aes(x = year + 1, y = midpoint, label = label),
+            inherit.aes = FALSE, color = "#624398", hjust = 0, fontface = "bold", size = 3.8) +
+  scale_color_manual(values = c("Democracy" = "#2166AC", "Full suffrage" = "#B45309")) +
+  scale_x_continuous(breaks = seq(1950, 2000, 10)) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+  labs(title = "Democracy and Full Suffrage, 1950–2000",
+       subtitle = "The gap peaked at 52.6 percentage points in 1982 before narrowing.",
+       x = "Year", y = "Share of countries and territories (%)", color = NULL,
+       caption = "Author: Andy Zhu | Source: TidyTuesday Democracy Data") +
+  theme_classic(base_size = 13) +
+  theme(legend.position = "top", legend.justification = "left", plot.title = element_text(face = "bold"), plot.title.position = "plot",
+        plot.caption.position = "plot", plot.caption = element_text(hjust = 0, size = 11, margin = margin(t = 10)))
+```
+Full suffrage and democracy both increase since 1950 to 2000, but they growth at different rates and there is always a gap between these two. In 1950, 40.4% of the countries and territories in our sample had full suffrage, and 29.8% were classified as democracies. That gap was just 10.6%. As full suffrage increase all over the world, the gap become 52.6% in 1982. It decrease as democracy became more common afterward. By 2000, 95.6% had full suffrage and 58.7% were democracies. So at 2000, voting rights widespread, but democracy was much less common.
+
+We used the TidyTuesday Democracy Data and record the data from 1950 through 2000. For each year, we included only countries and territories with data on both democracy and full suffrage. All places count equally.
+Blue line is the democracy line, we divide the number classified as democracies by the total number included each year. Orange line is the full suffrage line, we use the same denominator and count full suffrage instead. The purple vertical dashed lines show the smallest and largest differences between those two percentages For example, in 1950, 40.4% minus 29.8% gives a gap of 10.6 percentage points. So we calculates the difference between two lines. The dots mark each line’s highest and lowest values, including tied years.
+
+
