@@ -1,0 +1,57 @@
+---
+title: "Political regimes by countries and population"
+format: html
+---
+
+```{r}
+#| message: false
+#| out-width: "100%"
+library(tidyverse)
+
+regime_data <- read_csv("../data/processed/population-by-regime.csv", show_col_types = FALSE)
+
+# Match the regime colors in the group maps.
+colors <- c("Closed autocracy" = "#7B3294", "Electoral autocracy" = "#E69F00",
+            "Electoral democracy" = "#56B4E9", "Liberal democracy" = "#009E73")
+
+# Count countries and add up their populations for each regime.
+regime_totals <- regime_data %>%
+  group_by(Year, regime) %>%
+  summarize(Countries = n(), Population = sum(population), .groups = "drop")
+
+# Convert counts and populations to shares of their own yearly totals.
+shares <- regime_totals %>%
+  pivot_longer(c(Countries, Population), names_to = "measure", values_to = "total") %>%
+  group_by(Year, measure) %>%
+  mutate(share = total / sum(total),
+         label = if_else(share >= 0.055, scales::percent(share, accuracy = 1), ""),
+         regime = factor(regime, levels = names(colors)),
+         label_color = if_else(regime == "Closed autocracy", "white", "#111827")) %>%
+  ungroup()
+
+regime_plot <- ggplot(shares, aes(measure, share, fill = regime, group = regime)) +
+  geom_col(width = 0.72, color = "white", linewidth = 0.6,
+           position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = label, color = label_color), fontface = "bold", size = 5,
+            position = position_stack(vjust = 0.5, reverse = TRUE)) +
+  facet_wrap(~Year) +
+  scale_fill_manual(values = colors) +
+  scale_color_identity() +
+  scale_y_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.25),
+                     expand = expansion(mult = c(0, 0.02))) +
+  labs(title = "Political regimes by country and population, 1950 and 2000",
+       subtitle = "Closed autocracies dominated in 1950; by 2000, democracies represented\nabout half of both countries and the global population.",
+       x = NULL, y = NULL, fill = NULL,
+       caption = "Within each year, both bars cover the same countries and territories.\nSources: V-Dem Regimes of the World and Population, via Our World in Data.") +
+  theme_minimal(base_size = 15) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+        panel.spacing = grid::unit(1.3, "lines"), plot.title = element_text(face = "bold", size = 17),
+        strip.text = element_text(face = "bold", size = 17),
+        legend.position = "bottom", legend.text = element_text(size = 11),
+        plot.caption = element_text(hjust = 0, color = "#52606C", size = 10),
+        plot.margin = margin(14, 18, 12, 18))
+
+ggsave("regime-country-population.png", plot = regime_plot,
+       width = 10, height = 6, dpi = 240, bg = "white")
+knitr::include_graphics("regime-country-population.png")
+```

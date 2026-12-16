@@ -1,0 +1,342 @@
+country,Code,Year,regime,population
+Afghanistan,AFG,1950,Closed autocracy,7776180
+Afghanistan,AFG,2000,Closed autocracy,20130334
+Albania,ALB,1950,Closed autocracy,1247854
+Albania,ALB,2000,Electoral autocracy,3166147
+Algeria,DZA,1950,Closed autocracy,9018423
+Algeria,DZA,2000,Electoral autocracy,30903894
+Angola,AGO,1950,Closed autocracy,4551869
+Angola,AGO,2000,Closed autocracy,16194873
+Argentina,ARG,1950,Electoral autocracy,17018032
+Argentina,ARG,2000,Electoral democracy,37213986
+Armenia,ARM,1950,Closed autocracy,1382896
+Armenia,ARM,2000,Electoral autocracy,3125630
+Australia,AUS,1950,Liberal democracy,8176751
+Australia,AUS,2000,Liberal democracy,19132472
+Austria,AUT,1950,Electoral democracy,6936455
+Austria,AUT,2000,Liberal democracy,8012929
+Azerbaijan,AZE,1950,Closed autocracy,3131979
+Azerbaijan,AZE,2000,Electoral autocracy,8174784
+Bahrain,BHR,1950,Closed autocracy,117275
+Bahrain,BHR,2000,Closed autocracy,669589
+Bangladesh,BGD,1950,Closed autocracy,41206857
+Bangladesh,BGD,2000,Electoral democracy,134544303
+Barbados,BRB,1950,Closed autocracy,209928
+Barbados,BRB,2000,Electoral democracy,262071
+Belarus,BLR,1950,Closed autocracy,7127595
+Belarus,BLR,2000,Electoral autocracy,9991310
+Belgium,BEL,1950,Liberal democracy,8617442
+Belgium,BEL,2000,Liberal democracy,10251719
+Benin,BEN,1950,Closed autocracy,2250476
+Benin,BEN,2000,Electoral democracy,7221618
+Bhutan,BTN,1950,Closed autocracy,169991
+Bhutan,BTN,2000,Closed autocracy,596871
+Bolivia,BOL,1950,Closed autocracy,3089975
+Bolivia,BOL,2000,Electoral democracy,8606330
+Bosnia and Herzegovina,BIH,1950,Closed autocracy,2690407
+Bosnia and Herzegovina,BIH,2000,Electoral democracy,4159785
+Botswana,BWA,1950,Closed autocracy,413708
+Botswana,BWA,2000,Liberal democracy,1677384
+Brazil,BRA,1950,Electoral autocracy,53408551
+Brazil,BRA,2000,Electoral democracy,174018278
+Bulgaria,BGR,1950,Closed autocracy,7248509
+Bulgaria,BGR,2000,Electoral democracy,8000519
+Burkina Faso,BFA,1950,Closed autocracy,4213152
+Burkina Faso,BFA,2000,Electoral democracy,11925548
+Burundi,BDI,1950,Closed autocracy,2254942
+Burundi,BDI,2000,Closed autocracy,6470196
+Cambodia,KHM,1950,Closed autocracy,4375252
+Cambodia,KHM,2000,Electoral autocracy,12462343
+Cameroon,CMR,2000,Electoral autocracy,14912632
+Canada,CAN,1950,Electoral democracy,13741740
+Canada,CAN,2000,Liberal democracy,30891800
+Cape Verde,CPV,1950,Closed autocracy,184986
+Cape Verde,CPV,2000,Electoral democracy,453335
+Central African Republic,CAF,1950,Closed autocracy,1438062
+Central African Republic,CAF,2000,Electoral autocracy,3833421
+Chad,TCD,1950,Closed autocracy,2525457
+Chad,TCD,2000,Electoral autocracy,8512092
+Chile,CHL,1950,Electoral autocracy,6628577
+Chile,CHL,2000,Liberal democracy,15503638
+China,CHN,1950,Closed autocracy,544044355
+China,CHN,2000,Closed autocracy,1269581174
+Colombia,COL,1950,Closed autocracy,11766991
+Colombia,COL,2000,Electoral democracy,39089939
+Comoros,COM,1950,Closed autocracy,161951
+Comoros,COM,2000,Closed autocracy,536084
+Congo,COG,1950,Closed autocracy,835269
+Congo,COG,2000,Closed autocracy,3151349
+Costa Rica,CRI,1950,Electoral democracy,926761
+Costa Rica,CRI,2000,Liberal democracy,3937737
+Cote d'Ivoire,CIV,1950,Closed autocracy,2735187
+Cote d'Ivoire,CIV,2000,Electoral autocracy,17699007
+Croatia,HRV,1950,Closed autocracy,3864992
+Croatia,HRV,2000,Electoral democracy,4326105
+Cuba,CUB,1950,Electoral autocracy,5924519
+Cuba,CUB,2000,Closed autocracy,11109112
+Cyprus,CYP,1950,Closed autocracy,493883
+Cyprus,CYP,2000,Electoral democracy,947667
+Czechia,CZE,1950,Closed autocracy,8916715
+Czechia,CZE,2000,Liberal democracy,10236809
+Democratic Republic of Congo,COD,1950,Closed autocracy,12294293
+Democratic Republic of Congo,COD,2000,Closed autocracy,50507445
+Denmark,DNK,1950,Liberal democracy,4268408
+Denmark,DNK,2000,Liberal democracy,5339659
+Djibouti,DJI,1950,Closed autocracy,62349
+Djibouti,DJI,2000,Electoral autocracy,747326
+Dominican Republic,DOM,1950,Closed autocracy,2379896
+Dominican Republic,DOM,2000,Electoral democracy,8584196
+East Timor,TLS,1950,Closed autocracy,414767
+East Timor,TLS,2000,Closed autocracy,745095
+Ecuador,ECU,1950,Electoral autocracy,3516791
+Ecuador,ECU,2000,Electoral democracy,12689215
+Egypt,EGY,1950,Electoral autocracy,21148168
+Egypt,EGY,2000,Electoral autocracy,73083287
+El Salvador,SLV,1950,Closed autocracy,2183513
+El Salvador,SLV,2000,Electoral democracy,5943363
+Equatorial Guinea,GNQ,1950,Closed autocracy,226570
+Equatorial Guinea,GNQ,2000,Electoral autocracy,703287
+Eritrea,ERI,1950,Closed autocracy,814880
+Eritrea,ERI,2000,Closed autocracy,2247036
+Estonia,EST,1950,Closed autocracy,1102046
+Estonia,EST,2000,Liberal democracy,1397001
+Eswatini,SWZ,1950,Closed autocracy,271670
+Eswatini,SWZ,2000,Closed autocracy,1041428
+Ethiopia,ETH,1950,Closed autocracy,17670418
+Ethiopia,ETH,2000,Electoral autocracy,67411496
+Fiji,FJI,1950,Closed autocracy,309525
+Fiji,FJI,2000,Closed autocracy,840913
+Finland,FIN,1950,Liberal democracy,4008410
+Finland,FIN,2000,Liberal democracy,5176197
+France,FRA,1950,Liberal democracy,41883122
+France,FRA,2000,Liberal democracy,59483716
+Gabon,GAB,1950,Closed autocracy,472843
+Gabon,GAB,2000,Electoral autocracy,1275578
+Gambia,GMB,1950,Closed autocracy,306745
+Gambia,GMB,2000,Electoral autocracy,1455095
+Georgia,GEO,1950,Closed autocracy,3497447
+Georgia,GEO,2000,Electoral autocracy,4328361
+Germany,DEU,2000,Liberal democracy,81797255
+Ghana,GHA,1950,Closed autocracy,5080664
+Ghana,GHA,2000,Electoral democracy,19637085
+Greece,GRC,1950,Electoral autocracy,7651080
+Greece,GRC,2000,Liberal democracy,10782638
+Guatemala,GTM,1950,Electoral autocracy,3097199
+Guatemala,GTM,2000,Electoral democracy,11697592
+Guinea,GIN,1950,Closed autocracy,3013177
+Guinea,GIN,2000,Electoral autocracy,8428837
+Guinea-Bissau,GNB,1950,Closed autocracy,543632
+Guinea-Bissau,GNB,2000,Electoral autocracy,1234747
+Guyana,GUY,1950,Closed autocracy,418045
+Guyana,GUY,2000,Electoral democracy,764836
+Haiti,HTI,1950,Electoral autocracy,3265716
+Haiti,HTI,2000,Electoral autocracy,8303151
+Honduras,HND,1950,Electoral autocracy,1558941
+Honduras,HND,2000,Electoral democracy,6577781
+Hong Kong,HKG,1950,Closed autocracy,1978347
+Hong Kong,HKG,2000,Closed autocracy,6704665
+Hungary,HUN,1950,Closed autocracy,9337883
+Hungary,HUN,2000,Liberal democracy,10190598
+Iceland,ISL,1950,Liberal democracy,142684
+Iceland,ISL,2000,Liberal democracy,281293
+India,IND,1950,Closed autocracy,346278818
+India,IND,2000,Electoral democracy,1057922731
+Indonesia,IDN,1950,Closed autocracy,68799031
+Indonesia,IDN,2000,Electoral democracy,216077789
+Iran,IRN,1950,Closed autocracy,16510553
+Iran,IRN,2000,Electoral autocracy,66418661
+Iraq,IRQ,1950,Closed autocracy,5653357
+Iraq,IRQ,2000,Closed autocracy,24424060
+Ireland,IRL,1950,Liberal democracy,2912656
+Ireland,IRL,2000,Liberal democracy,3802589
+Israel,ISR,1950,Electoral democracy,1289244
+Israel,ISR,2000,Liberal democracy,6111194
+Italy,ITA,1950,Electoral democracy,46391674
+Italy,ITA,2000,Liberal democracy,57272200
+Jamaica,JAM,1950,Closed autocracy,1407214
+Jamaica,JAM,2000,Electoral democracy,2607827
+Japan,JPN,1950,Closed autocracy,86443278
+Japan,JPN,2000,Liberal democracy,127027794
+Jordan,JOR,1950,Closed autocracy,438808
+Jordan,JOR,2000,Closed autocracy,5386945
+Kazakhstan,KAZ,1950,Closed autocracy,6787149
+Kazakhstan,KAZ,2000,Electoral autocracy,15501108
+Kenya,KEN,1950,Closed autocracy,5769190
+Kenya,KEN,2000,Electoral autocracy,30642893
+Kuwait,KWT,1950,Closed autocracy,153973
+Kuwait,KWT,2000,Electoral autocracy,1954713
+Kyrgyzstan,KGZ,1950,Closed autocracy,1751141
+Kyrgyzstan,KGZ,2000,Electoral autocracy,5025150
+Laos,LAO,1950,Electoral autocracy,1684556
+Laos,LAO,2000,Closed autocracy,5431213
+Latvia,LVA,1950,Closed autocracy,1918725
+Latvia,LVA,2000,Electoral democracy,2368320
+Lebanon,LBN,1950,Electoral autocracy,1349351
+Lebanon,LBN,2000,Electoral autocracy,4329345
+Lesotho,LSO,1950,Closed autocracy,579554
+Lesotho,LSO,2000,Closed autocracy,2003919
+Liberia,LBR,1950,Electoral autocracy,918912
+Liberia,LBR,2000,Electoral autocracy,2928117
+Libya,LBY,2000,Closed autocracy,5305020
+Lithuania,LTU,1950,Closed autocracy,2433000
+Lithuania,LTU,2000,Liberal democracy,3500410
+Luxembourg,LUX,1950,Liberal democracy,296580
+Luxembourg,LUX,2000,Liberal democracy,436142
+Madagascar,MDG,1950,Closed autocracy,3956077
+Madagascar,MDG,2000,Electoral autocracy,16516336
+Malawi,MWI,1950,Closed autocracy,2950299
+Malawi,MWI,2000,Electoral autocracy,11315947
+Malaysia,MYS,1950,Closed autocracy,6098285
+Malaysia,MYS,2000,Electoral autocracy,22967817
+Maldives,MDV,1950,Closed autocracy,74461
+Maldives,MDV,2000,Electoral autocracy,282025
+Mali,MLI,1950,Closed autocracy,4696914
+Mali,MLI,2000,Electoral democracy,11559291
+Malta,MLT,1950,Electoral democracy,294685
+Malta,MLT,2000,Electoral democracy,399905
+Mauritania,MRT,1950,Closed autocracy,657722
+Mauritania,MRT,2000,Electoral autocracy,2613450
+Mauritius,MUS,1950,Closed autocracy,525560
+Mauritius,MUS,2000,Liberal democracy,1216632
+Mexico,MEX,1950,Electoral autocracy,27587941
+Mexico,MEX,2000,Electoral democracy,98625553
+Moldova,MDA,1950,Closed autocracy,2528365
+Moldova,MDA,2000,Electoral democracy,4234969
+Mongolia,MNG,1950,Closed autocracy,781691
+Mongolia,MNG,2000,Electoral democracy,2455182
+Montenegro,MNE,2000,Electoral autocracy,634198
+Morocco,MAR,1950,Closed autocracy,8935456
+Morocco,MAR,2000,Closed autocracy,28423439
+Mozambique,MOZ,1950,Closed autocracy,5910234
+Mozambique,MOZ,2000,Electoral autocracy,18129652
+Myanmar,MMR,1950,Closed autocracy,17737123
+Myanmar,MMR,2000,Closed autocracy,45290850
+Namibia,NAM,1950,Closed autocracy,514598
+Namibia,NAM,2000,Electoral democracy,1818650
+Nepal,NPL,1950,Closed autocracy,8396610
+Nepal,NPL,2000,Electoral autocracy,24546509
+Netherlands,NLD,1950,Liberal democracy,10113759
+Netherlands,NLD,2000,Liberal democracy,16058757
+New Zealand,NZL,1950,Liberal democracy,1911265
+New Zealand,NZL,2000,Liberal democracy,3857576
+Nicaragua,NIC,1950,Electoral autocracy,1331445
+Nicaragua,NIC,2000,Electoral democracy,5022636
+Niger,NER,1950,Closed autocracy,2597818
+Niger,NER,2000,Electoral democracy,11509634
+Nigeria,NGA,1950,Closed autocracy,37283019
+Nigeria,NGA,2000,Electoral autocracy,126382490
+North Korea,PRK,1950,Closed autocracy,11116734
+North Korea,PRK,2000,Closed autocracy,23665909
+North Macedonia,MKD,1950,Closed autocracy,1248682
+North Macedonia,MKD,2000,Electoral autocracy,2057254
+Norway,NOR,1950,Liberal democracy,3265199
+Norway,NOR,2000,Liberal democracy,4490864
+Oman,OMN,1950,Closed autocracy,456997
+Oman,OMN,2000,Closed autocracy,2282139
+Pakistan,PAK,1950,Closed autocracy,35849256
+Pakistan,PAK,2000,Closed autocracy,154879124
+Panama,PAN,1950,Electoral autocracy,860855
+Panama,PAN,2000,Electoral democracy,3010376
+Papua New Guinea,PNG,1950,Closed autocracy,1543441
+Papua New Guinea,PNG,2000,Electoral democracy,5537068
+Paraguay,PRY,1950,Electoral autocracy,1504351
+Paraguay,PRY,2000,Electoral democracy,5100875
+Peru,PER,1950,Closed autocracy,7677414
+Peru,PER,2000,Electoral autocracy,26598328
+Philippines,PHL,1950,Electoral autocracy,18849532
+Philippines,PHL,2000,Electoral democracy,79625401
+Poland,POL,1950,Electoral autocracy,24780169
+Poland,POL,2000,Liberal democracy,38258077
+Portugal,PRT,1950,Electoral autocracy,8418877
+Portugal,PRT,2000,Liberal democracy,10283196
+Qatar,QAT,1950,Closed autocracy,24304
+Qatar,QAT,2000,Closed autocracy,644993
+Romania,ROU,1950,Closed autocracy,16397275
+Romania,ROU,2000,Electoral democracy,22046264
+Russia,RUS,1950,Closed autocracy,103392364
+Russia,RUS,2000,Electoral autocracy,146717784
+Rwanda,RWA,1950,Closed autocracy,2157101
+Rwanda,RWA,2000,Closed autocracy,8213936
+Sao Tome and Principe,STP,1950,Closed autocracy,60895
+Sao Tome and Principe,STP,2000,Electoral democracy,144029
+Saudi Arabia,SAU,1950,Closed autocracy,1703280
+Saudi Arabia,SAU,2000,Closed autocracy,16177733
+Senegal,SEN,1950,Closed autocracy,2555376
+Senegal,SEN,2000,Electoral democracy,9968262
+Serbia,SRB,1950,Closed autocracy,6009201
+Serbia,SRB,2000,Electoral autocracy,7694608
+Seychelles,SYC,1950,Closed autocracy,38306
+Seychelles,SYC,2000,Electoral autocracy,83339
+Sierra Leone,SLE,1950,Closed autocracy,1999628
+Sierra Leone,SLE,2000,Closed autocracy,4423615
+Singapore,SGP,1950,Closed autocracy,1013318
+Singapore,SGP,2000,Electoral autocracy,4035251
+Slovakia,SVK,1950,Closed autocracy,3465750
+Slovakia,SVK,2000,Liberal democracy,5380001
+Slovenia,SVN,1950,Closed autocracy,1446362
+Slovenia,SVN,2000,Liberal democracy,1986817
+Solomon Islands,SLB,1950,Closed autocracy,108650
+Solomon Islands,SLB,2000,Electoral autocracy,440481
+Somalia,SOM,1950,Closed autocracy,2213139
+Somalia,SOM,2000,Closed autocracy,8838714
+South Africa,ZAF,1950,Electoral autocracy,13038501
+South Africa,ZAF,2000,Liberal democracy,47159715
+South Korea,KOR,1950,Electoral autocracy,19757319
+South Korea,KOR,2000,Liberal democracy,46766660
+South Sudan,SSD,1950,Closed autocracy,2493286
+South Sudan,SSD,2000,Electoral autocracy,6032274
+Spain,ESP,1950,Closed autocracy,28077048
+Spain,ESP,2000,Liberal democracy,41019772
+Sri Lanka,LKA,1950,Electoral democracy,7811051
+Sri Lanka,LKA,2000,Electoral autocracy,19293056
+Sudan,SDN,1950,Closed autocracy,6189915
+Sudan,SDN,2000,Electoral autocracy,27816748
+Suriname,SUR,1950,Electoral autocracy,195575
+Suriname,SUR,2000,Electoral democracy,476647
+Sweden,SWE,1950,Liberal democracy,7016565
+Sweden,SWE,2000,Liberal democracy,8872099
+Switzerland,CHE,1950,Liberal democracy,4692642
+Switzerland,CHE,2000,Liberal democracy,7184003
+Syria,SYR,1950,Electoral autocracy,3612085
+Syria,SYR,2000,Electoral autocracy,16637884
+Taiwan,TWN,1950,Closed autocracy,7596535
+Taiwan,TWN,2000,Liberal democracy,22332873
+Tajikistan,TJK,1950,Closed autocracy,1528311
+Tajikistan,TJK,2000,Electoral autocracy,6284737
+Tanzania,TZA,1950,Closed autocracy,7625152
+Tanzania,TZA,2000,Electoral autocracy,34260142
+Thailand,THA,1950,Closed autocracy,20428401
+Thailand,THA,2000,Electoral democracy,63007815
+Togo,TGO,1950,Closed autocracy,1399596
+Togo,TGO,2000,Electoral autocracy,4783721
+Trinidad and Tobago,TTO,1950,Closed autocracy,648778
+Trinidad and Tobago,TTO,2000,Electoral democracy,1319781
+Tunisia,TUN,1950,Closed autocracy,3608997
+Tunisia,TUN,2000,Electoral autocracy,9764940
+Turkey,TUR,1950,Electoral autocracy,21021142
+Turkey,TUR,2000,Electoral democracy,65425957
+Turkmenistan,TKM,1950,Closed autocracy,1269184
+Turkmenistan,TKM,2000,Closed autocracy,4582675
+Uganda,UGA,1950,Closed autocracy,5750917
+Uganda,UGA,2000,Electoral autocracy,24000158
+Ukraine,UKR,1950,Closed autocracy,37310888
+Ukraine,UKR,2000,Electoral autocracy,49556654
+United Arab Emirates,ARE,2000,Closed autocracy,3493583
+United Kingdom,GBR,1950,Liberal democracy,50121020
+United Kingdom,GBR,2000,Liberal democracy,59057333
+United States,USA,1950,Electoral democracy,154202683
+United States,USA,2000,Liberal democracy,281484126
+Uruguay,URY,1950,Electoral democracy,2234414
+Uruguay,URY,2000,Liberal democracy,3266212
+Uzbekistan,UZB,1950,Closed autocracy,6239906
+Uzbekistan,UZB,2000,Electoral autocracy,24787052
+Vanuatu,VUT,1950,Closed autocracy,51557
+Vanuatu,VUT,2000,Electoral democracy,186290
+Venezuela,VEN,1950,Closed autocracy,5488858
+Venezuela,VEN,2000,Electoral democracy,24526707
+Vietnam,VNM,2000,Closed autocracy,77154016
+Yemen,YEM,2000,Electoral autocracy,19624139
+Zambia,ZMB,1950,Closed autocracy,2321310
+Zambia,ZMB,2000,Electoral autocracy,10017633
+Zimbabwe,ZWE,1950,Electoral autocracy,2790908
+Zimbabwe,ZWE,2000,Electoral autocracy,11892055
