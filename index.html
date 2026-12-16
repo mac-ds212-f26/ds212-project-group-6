@@ -334,6 +334,35 @@ cookieconsent.run({
 </iframe>
 </section>
 </div>
+<style>
+.report-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.report-layout > .video-content {
+  position: sticky;
+  top: 24px;
+}
+
+.video-content iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 900px) {
+  .report-layout {
+    display: block;
+  }
+
+  .report-layout > .video-content {
+    position: static;
+  }
+}
+</style>
 
 
 <!-- -->
@@ -1382,6 +1411,36 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-434"><a href="#cb1-434"></a>:::</span>
 <span id="cb1-435"><a href="#cb1-435"></a></span>
 <span id="cb1-436"><a href="#cb1-436"></a>::::</span>
+<span id="cb1-437"><a href="#cb1-437"></a></span>
+<span id="cb1-438"><a href="#cb1-438"></a>&lt;style&gt;</span>
+<span id="cb1-439"><a href="#cb1-439"></a><span class="fu">.report-layout</span> {</span>
+<span id="cb1-440"><a href="#cb1-440"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span></span>
+<span id="cb1-441"><a href="#cb1-441"></a>  <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="fu">minmax(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">3</span><span class="dt">fr</span><span class="fu">)</span> <span class="fu">minmax(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">2</span><span class="dt">fr</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb1-442"><a href="#cb1-442"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">24</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb1-443"><a href="#cb1-443"></a>  <span class="kw">align-items</span><span class="ch">:</span> <span class="dv">start</span><span class="op">;</span></span>
+<span id="cb1-444"><a href="#cb1-444"></a>}</span>
+<span id="cb1-445"><a href="#cb1-445"></a></span>
+<span id="cb1-446"><a href="#cb1-446"></a><span class="fu">.report-layout</span> <span class="op">&gt;</span> <span class="fu">.video-content</span> {</span>
+<span id="cb1-447"><a href="#cb1-447"></a>  <span class="kw">position</span><span class="ch">:</span> <span class="dv">sticky</span><span class="op">;</span></span>
+<span id="cb1-448"><a href="#cb1-448"></a>  <span class="kw">top</span><span class="ch">:</span> <span class="dv">24</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb1-449"><a href="#cb1-449"></a>}</span>
+<span id="cb1-450"><a href="#cb1-450"></a></span>
+<span id="cb1-451"><a href="#cb1-451"></a><span class="fu">.video-content</span> iframe {</span>
+<span id="cb1-452"><a href="#cb1-452"></a>  <span class="kw">width</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span></span>
+<span id="cb1-453"><a href="#cb1-453"></a>  <span class="kw">height</span><span class="ch">:</span> <span class="bu">auto</span><span class="op">;</span></span>
+<span id="cb1-454"><a href="#cb1-454"></a>  <span class="kw">aspect-ratio</span><span class="ch">:</span> <span class="dv">16</span> / <span class="dv">9</span><span class="op">;</span></span>
+<span id="cb1-455"><a href="#cb1-455"></a>}</span>
+<span id="cb1-456"><a href="#cb1-456"></a></span>
+<span id="cb1-457"><a href="#cb1-457"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">900</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb1-458"><a href="#cb1-458"></a>  <span class="fu">.report-layout</span> {</span>
+<span id="cb1-459"><a href="#cb1-459"></a>    <span class="kw">display</span><span class="ch">:</span> <span class="dv">block</span><span class="op">;</span></span>
+<span id="cb1-460"><a href="#cb1-460"></a>  }</span>
+<span id="cb1-461"><a href="#cb1-461"></a></span>
+<span id="cb1-462"><a href="#cb1-462"></a>  <span class="fu">.report-layout</span> <span class="op">&gt;</span> <span class="fu">.video-content</span> {</span>
+<span id="cb1-463"><a href="#cb1-463"></a>    <span class="kw">position</span><span class="ch">:</span> <span class="dv">static</span><span class="op">;</span></span>
+<span id="cb1-464"><a href="#cb1-464"></a>  }</span>
+<span id="cb1-465"><a href="#cb1-465"></a>}</span>
+<span id="cb1-466"><a href="#cb1-466"></a>&lt;/style&gt;</span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
