@@ -2,8 +2,6 @@
 title: "Case Study"
 ---
 
-Your case study go here.
-
 Milestone 3: Case Study
 
 How the report unfolds the story:
